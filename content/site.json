@@ -2,7 +2,7 @@
   "meta": {
     "title": "Luong Minh Anh · Data Science × Health Science",
     "description": "Turning numbers into better health decisions.",
-    "publishDate": "Nov 25, 2026",
+    "publishDate": "Dec 7, 2026",
     "ogImage": "https://neanderthallion.github.io/Digital-Portfolio/img/portrait-960.jpg"
   },
   "flags": {
@@ -77,7 +77,7 @@
     "copy": [
       "For my first research project, I surveyed students across my school and ran an eight-week pilot program on a mindfulness-based group intervention. The study examines sleep patterns and explores whether weekly mindfulness practice may be associated with changes in self-reported sleep."
     ],
-    "note": "Analysis in progress. Final paper is due Nov 30.",
+    "note": "New versions will be updated.",
     "stats": [
       { "value": "~600", "caption": "students surveyed", "sr": "About 600 students surveyed" },
       { "value": "~20", "caption": "pilot participants", "sr": "Around 20 pilot participants" },
@@ -85,9 +85,9 @@
     ],
     "buttons":[
       { "label": "See study details", "href": "#research", "primary": true },
-      { "label": "Read the paper", "href": "" }
+      { "label": "Read the paper", "href": "https://drive.google.com/file/d/1gFHbmyKpdwLS7IpQb2eApe10-3mQcdjY/view?usp=drive_link" }
     ],
-    "image": { "id": "sample-distribution", "alt": "Distribution of sleep quality scores among surveyed students (N = 343)" },
+    "image": { "id": "sample-distribution", "alt": "Distribution of sleep quality scores among surveyed students (N = 340)" },
     "annotation": "Processed scores are on a scale 1-6, with higher scores corresponding to better self-reported sleep quality."
   },
   "contact": {
@@ -146,7 +146,7 @@
       "slug": "slumbering",
       "title": "Slumbering",
       "image": { "id": "slumbering", "alt": "Four Slumbering app screens: home with tonight's goals and badges, the Journey log, bedtime and wake-up charts, and sleep sounds" },
-      "roleDates": "Designed and built independently, Jun-Aug 2026",
+      "roleDates": "Jun-Aug 2026",
       "appIntro": true,
       "rows": [
         { "label": "Why", "text": "Many students are aware of healthy sleep habits but struggle to maintain them consistently. I wanted to design a tool that makes small changes easier, without the guilt of missing a goal." },
@@ -165,7 +165,7 @@
       "slug": "ds-in-the-making",
       "title": "DS-in-the-making",
       "image": { "id": "insomnia-shap", "alt": "SHAP chart ranking the features most linked to insomnia in a public sleep and lifestyle dataset" },
-      "roleDates": "Self-directed projects with AI assistance, Jun 2026-present",
+      "roleDates": "Jun 2026-present",
       "appIntro": true,
       "rows": [
         { "label": "Why", "text": "Before analyzing my own survey data, I wanted to practice connecting everyday habits with health-related outcomes using public datasets." },
@@ -231,21 +231,129 @@
     {
       "slug": "research",
       "title": "How well do students sleep, and what role might mindfulness play?",
-      "image": { "id": "sample-distribution", "alt": "Distribution of sleep quality scores among surveyed students (N = 343)" },
+      "image": { "id": "sample-distribution", "alt": "Distribution of sleep quality scores among surveyed students (N = 340)" },
       "rows": [
-        { "label": "Research topic", "text": "Sleep quality in middle and high school students and the potential of mindfulness-based group intervention" },
-        { "label": "My role", "text": "Researcher, working with one teammate under the supervision of the School Psychology Office" },
-        { "label": "Context", "list": "Sleep quality covers how well a person falls asleep, stays asleep, wakes up, and feels rested. · Biological changes during puberty shift the body toward a later bedtime, which—combined with early school start times, homework, and the use of electronic devices—interferes with getting sufficient sleep. · Poor sleep in students is linked with weaker attention, lower mood, and lower academic performance. · Mindfulness practices have been shown to improve sleep quality, but there is relatively little research on their application in school settings. · Most existing research uses older teens or university students, and relatively little uses Vietnamese school-aged samples." },
-        { "label": "Purpose", "list": "Describe the self-reported sleep quality of middle and high school students at Vinschool Times City from a behavioral perspective · Compare self-reported sleep quality by grade and gender · Examine the impact of behavioral patterns on self-reported sleep · Explore whether weekly mindfulness group sessions (BewellNest) may link to changes in self-reported sleep" },
-        { "label": "Methodology", "steps": "1. Reviewed existing studies to identify a research gap and wrote proposal and protocol · 2. Prepared the questionnaire (adapted from the Adolescent Sleep-Wake Scale), consent form and assent form · 3. Surveyed 581 students, combining convenient sampling and random sampling · 4. Ran an eight-week pilot with around 20 BewellNest members · 5. Cleaned and described the data; compared patterns by subscale, grade level, and gender." },
-        { "label": "Results", "list": "581 students participated in the survey, 343 were considered (116 male, 216 female, 11 other). The mean age was 13.77 years (SD = 1.88). · The overall sleep quality score was M = 3.94 (SD = 0.74) on a 1 to 6 scale, and the weakest subscale was Waking up. · Self-reported sleep quality did not show significant differences between grade levels. · The difference in overall sleep quality between males and females was significant, t(236.52) = 2.79, p = .006, with a small-to-medium effect (Cohen's d = 0.32). Males reported better sleep quality. · The time it took to fall asleep had the strongest negative correlation with overall sleep quality." },
-        { "label": "Implications", "list": "Schools could use a short screening tool to spot students at risk, especially on the weakest subscale. · Measures to improve sleep may focus on sleep hygiene to decrease the time it takes to fall asleep. · Students' self-reported sleep quality may not be consistent with clinical sleep quality. · The findings give a baseline for later sleep programs, including the mindfulness pilot. · The findings add local data on Vietnamese adolescents' sleep." },
-        { "label": "Limitations", "list": "The data are self-reported, so answers may be biased. · The design is cross-sectional, so it shows differences at one point in time and cannot show cause. · The sample came from one school and volunteers, so results may not generalize. · The gender groups were unequal in size, and the “other” group (n = 11) was too small to analyze. · Results are mostly descriptive, and there was no comparison group." },
-        { "label": "Future research questions", "list": "Which factors explain the difference in sleep quality across individuals? · How does sleep quality change across grades and over a school year? · Do mindfulness sessions or sleep-habit tools improve sleep quality compared with a control group?"},
-        { "label": "Learned", "list": "Research-question development · Study design · Data cleaning and data interpretation · Descriptive and inferential statistics" }
+        { "label": "Research topic", "text": "Sleep quality in middle and high school students and the potential of mindfulness-based group intervention" }
       ],
+      "study": {
+        "heading": "ABOUT THE RESEARCH",
+        "cards": [
+          {
+            "title": "Overview",
+            "groups": [
+              { "title": "Context", "items": [
+                "Sleep quality covers how well a person falls asleep, stays asleep, wakes up, and feels rested.",
+                "Biological changes during puberty shift the body toward a later bedtime, which—combined with early school start times, homework, and the use of electronic devices—interferes with getting sufficient sleep.",
+                "Poor sleep in students is linked with weaker attention, lower mood, and lower academic performance.",
+                "[Mindfulness](https://www.apa.org/topics/mindfulness) practices have been shown to improve sleep quality, but there is relatively little research on their application in school settings.",
+                "There is relatively little local data on the field; most studies in Vietnam use the PSQI scale (which was designed for adults), which may not accurately reflect adolescent behaviors."
+              ] },
+              { "title": "Research objectives", "items": [
+                { "term": "Objective 1", "text": "To assess the self-described sleep quality of middle and high school students through five behavioral aspects ([ASWS scale](https://doi.apa.org/doi/10.1037/t65929-000))." },
+                { "term": "Objective 2", "text": "To initially explore the potential for improving sleep through a mindfulness-based group interaction method (8 weeks)." },
+                { "term": "Subjects", "text": "Students in grades 6 to 12 at a private school in Hanoi." }
+              ] },
+              { "title": "Methodology overview", "items": [
+                { "term": "Study 1 (Descriptive Study)", "items": ["Cross-sectional survey", "Used a scale referenced from ASWS (Adolescent Sleep Wake Scale - 33 questions)."] },
+                { "term": "Study 2 (Intervention Pilot)", "items": ["Pre- and post-trial quasi-experimental design with a control group", "BewellNest program (8 sessions, 40 minutes/session)", "Assessment of changes (Pre-test & Post-test)"] }
+              ] }
+            ]
+          },
+          {
+            "title": "Study 1 – Current Status of Student Sleep Quality",
+            "groups": [
+              { "title": "Sample demographics", "items": [
+                { "term": "Valid sample", "text": "340 students (58.52% validity rate)" },
+                { "term": "Age", "text": "11-17 years old (M = 13.76, SD = 1.87)" },
+                { "term": "Gender", "text": "Female 62.6% (n = 213), Male 34.1% (n = 116), Other 3.2% (n = 11)" }
+              ] },
+              { "title": "Overall sleep quality & correlations", "items": [
+                { "term": "Overall ASWS Score", "text": "3.95 / 6.0 (relatively frequent positive sleep experiences)" },
+                { "term": "Key Correlations", "text": "Bedtime procrastination and prolonged sleep onset latency show strong negative correlations with overall sleep quality (r = -0.49 to -0.60)" }
+              ] },
+              { "title": "5 behavioral subscales (mean score / 6.0)", "items": [
+                { "term": "Highest (Easiest)", "text": "Returning to sleep (M = 4.81), Maintaining sleep (M = 4.48)" },
+                { "term": "Moderate", "text": "Falling asleep (M = 3.96), Going to bed (M = 3.42)" },
+                { "term": "Lowest (Most difficult)", "text": "Returning to wakefulness in the morning (M = 3.06)" }
+              ] },
+              { "title": "Key sleep behavior difficulties", "items": [
+                { "term": "Bedtime procrastination", "text": "46.8% delay bedtime by 30-60 mins; 21.5% delay by >60 mins" },
+                { "term": "Sleep onset latency", "text": "32.9% take more than 30 mins to fall asleep" },
+                { "term": "Nocturnal awakening", "text": "51.2% wake up 1-2 times per night" },
+                { "term": "Morning sleep inertia", "text": "50.3% need 5-15 mins to feel fully awake" }
+              ] },
+              { "title": "Gender differences", "items": [
+                { "term": "Overall score", "text": "Males report better sleep quality than females (4.12 vs. 3.89, p = .007)" },
+                { "term": "Significant subscales (Male > Female)", "text": "Going to bed (p = .037), Returning to sleep (p = .045), Morning wakefulness (p = .008)" },
+                { "term": "No significant difference", "text": "Falling asleep and Maintaining sleep" }
+              ] },
+              { "title": "Age differences", "items": [
+                { "term": "Morning wakefulness", "text": "11-year-olds (M = 3.45) wake up more easily than 16- (M = 2.68) and 17-year-olds (M = 2.66)" },
+                { "term": "Maintaining sleep", "text": "14- and 16-year-olds score significantly higher than 13-year-olds" },
+                { "term": "Returning to sleep", "text": "16-year-olds (M = 5.12) score higher than 12- and 13-year-olds" }
+              ] }
+            ]
+          },
+          {
+            "title": "Study 2 – Mindfulness-Based Group Intervention",
+            "groups": [
+              { "title": "Intervention design (BewellNest)", "items": [
+                { "term": "Approach", "text": "Mindfulness-based group interaction (adapted from the MBSR framework)" },
+                { "term": "Sample (N = 14)", "text": "7 experimental vs. 7 control students (matched by age and gender)" },
+                { "term": "Schedule", "text": "8 weeks, 1 session/week (40 mins during lunch break)" },
+                { "term": "Session structure", "text": "(1) Psychoeducation, (2) Guided practice, (3) Group reflection" }
+              ] },
+              { "title": "8-week curriculum", "items": [
+                { "term": "Session 1", "text": "Mindful eating" },
+                { "term": "Sessions 2 & 5", "text": "Body scan (active relaxation & somatic awareness)" },
+                { "term": "Session 3", "text": "5-4-3-2-1 Sensory grounding" },
+                { "term": "Session 4", "text": "Breathing regulation (5-0-5, Box breathing, 4-7-8) & STOP technique" },
+                { "term": "Session 6", "text": "Mindful movement (Yoga arrival sequence)" },
+                { "term": "Session 7", "text": "Mindful walking" },
+                { "term": "Session 8", "text": "Reflection & Personal Mindfulness Toolbox" }
+              ] },
+              { "title": "Pilot results", "items": [
+                { "term": "Statistical outcome", "text": "No statistically significant difference in sleep quality between groups or over time (p > .05)" },
+                { "term": "Score trajectory", "items": [{ "term": "Experimental group", "text": "Pre-test (3.68) → Post-test (3.44)" }, { "term": "Control group", "text": "Pre-test (3.71) → Post-test (3.90)" }] },
+                { "term": "Preliminary takeaways", "text": "The small group size was insufficient to capture differences compared to the control group; 40-minute weekly therapy sessions were not enough to yield significant improvements in sleep in the short term." }
+              ] }
+            ]
+          },
+          {
+            "title": "Discussion",
+            "groups": [
+              { "title": "Implications", "items": [
+                "Schools could use a short screening tool to spot students at risk, especially on the weakest subscale.",
+                "Measures to improve sleep may focus on sleep hygiene to decrease the time it takes to fall asleep.",
+                "Students' self-reported sleep quality may not be consistent with clinical sleep quality.",
+                "The findings give a baseline for later sleep programs, including the mindfulness pilot.",
+                "The findings add local data on Vietnamese adolescents' sleep."
+              ] },
+              { "title": "Limitations", "items": [
+                "Study 1 sample was narrow (1 private school); Study 2 sample was too small (N=14) and at risk of self-selection bias.",
+                "Data were entirely self-reported and may differ from objective measurements.",
+                "The intervention duration (40 minutes) was shorter than standard programs (such as SENSE - 90 minutes/session)",
+                "Post-intervention measurements coincided with exams, and academic pressure distorted the results"
+              ] },
+              { "title": "Suggestions for future research", "items": [
+                "Expand the sample size to include a diverse range of schools",
+                "Incorporate objective measurement tools: Timekeeping devices, electroencephalograms (EEGs)",
+                "Increase the duration and intensity of school mindfulness programs"
+              ] }
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "heading": "MY EXPERIENCE",
+        "rows": [
+          { "label": "My role", "text": "Researcher, working with one teammate under the supervision of the School Psychology Office" },
+          { "label": "What I did", "steps": "1. Reviewed existing studies to identify a research gap and wrote proposal and protocol · 2. Prepared the questionnaire (adapted from the Adolescent Sleep-Wake Scale), consent form and assent form · 3. Surveyed 581 students, combining convenient sampling and random sampling · 4. Ran an eight-week pilot with around 20 BewellNest members · 5. Cleaned and described the data; compared patterns by subscale, grade level, and gender." },
+          { "label": "What I learned", "list": "Research-question development · Study design · Data cleaning and data interpretation · Descriptive and inferential statistics" }
+        ]
+      },
       "links": [
-        { "label": "Read the paper", "href": "" }
+        { "label": "Read the paper", "href": "https://drive.google.com/file/d/1gFHbmyKpdwLS7IpQb2eApe10-3mQcdjY/view?usp=drive_link" }
       ]
     }
   ]

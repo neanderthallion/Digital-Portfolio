@@ -294,7 +294,38 @@ function listItems(s) {
     .join('');
 }
 
-function detailRow(row, images) {
+// Escaped text in which "[label](https://…)" becomes a link
+const rich = (s) =>
+  esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, text, href) => `<a href="${href}" target="_blank" rel="noopener">${text}${NEW_TAB}</a>`);
+
+// Study card item: "text", { term, text } or { term, items }
+function studyItem(it) {
+  if (typeof it === 'string') return `<li>${rich(it)}</li>`;
+  const nested = it.items ? `<ul class="detail__list">${it.items.map(studyItem).join('')}</ul>` : '';
+  return `<li><strong>${esc(it.term)}:</strong>${it.text ? ` ${rich(it.text)}` : ''}${nested}</li>`;
+}
+
+// Swipeable cards. Without JS they stack and the controls stay hidden;
+// carousel.js wires the copy shown in the dialog.
+function carousel({ heading, cards }) {
+  const slides = cards
+    .map((c, i) => `<div class="carousel__slide" role="group" aria-label="${i + 1} of ${cards.length}" data-name="${esc(c.title.split(' – ')[0])}">
+      <h4 class="carousel__title">${esc(c.title)}</h4>
+      ${c.groups.map((g) => `<div class="detail"><h5 class="detail__label mono">${esc(g.title)}</h5><div class="detail__content"><ul class="detail__list">${g.items.map(studyItem).join('')}</ul></div></div>`).join('')}
+    </div>`)
+    .join('');
+  return `<h3 class="popup__heading">${esc(heading)}</h3>
+  <div class="carousel">
+    <div class="carousel__bar">
+      <p class="carousel__status mono" aria-live="polite"></p>
+      <button class="popup__btn carousel__prev" type="button" aria-label="Previous card"><span aria-hidden="true">←</span></button>
+      <button class="popup__btn carousel__next" type="button" aria-label="Next card"><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="carousel__track" role="group" aria-label="${esc(heading)}" tabindex="0">${slides}</div>
+  </div>`;
+}
+
+function detailRow(row, images, h = 'h3') {
   if (row.image) return `<div class="popup__image popup__image--inline">${frame(images, row.image, { sizes: '(min-width: 1024px) 820px, 92vw' })}</div>`;
   if (row.compare) {
     return `<div class="compare">${row.compare
@@ -312,19 +343,25 @@ function detailRow(row, images) {
         .join('')}</ul></div>`)
       .join('');
   }
-  return `<div class="detail"><h3 class="detail__label mono">${esc(row.label)}</h3><div class="detail__content">${content}</div></div>`;
+  return `<div class="detail"><${h} class="detail__label mono">${esc(row.label)}</${h}><div class="detail__content">${content}</div></div>`;
 }
 
 function article(site, images, p) {
   const links = p.links.map((l) => button({ label: l.label, href: l.href })).filter(Boolean).join('');
   const role = p.roleDates ? `<p class="popup__role mono">${split(p.roleDates).map(esc).join('<br>')}</p>` : '';
   const intro = p.appIntro ? `<p class="popup__intro">${esc(site.sharedAppIntro)}</p>` : '';
+  const study = p.study ? carousel(p.study) : '';
+  const experience = p.experience
+    ? `<h3 class="popup__heading">${esc(p.experience.heading)}</h3><div class="details">${p.experience.rows.map((r) => detailRow(r, images, 'h4')).join('')}</div>`
+    : '';
   return `<article class="popup-article" id="${p.slug}" aria-labelledby="${p.slug}-title" data-slug="${p.slug}">
   <div class="popup__image">${frame(images, p.image, { sizes: '(min-width: 1024px) 820px, 100vw' })}</div>
-  <h2 class="popup__title" id="${p.slug}-title" tabindex="-1">${esc(p.title)}</h2>
+  <h2 class="popup__title${p.study ? ' popup__title--big' : ''}" id="${p.slug}-title" tabindex="-1">${esc(p.title)}</h2>
   ${role}
   ${intro}
-  <div class="details">${p.rows.map((r) => detailRow(r, images)).join('')}</div>
+  ${p.rows?.length ? `<div class="details">${p.rows.map((r) => detailRow(r, images)).join('')}</div>` : ''}
+  ${study}
+  ${experience}
   ${links ? `<div class="link-group">${links}</div>` : ''}
 </article>`;
 }

@@ -2,6 +2,7 @@
 // <article id="slug"> blocks. Hash routing follows README §C.
 
 import { expandProjects } from './projects.js';
+import { initCarousel } from './carousel.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -16,6 +17,7 @@ export function initModal() {
   let currentSlug = null;
   let pendingSlug = null; // target of an in-flight cross-fade
   let opener = null;
+  let carousel = null; // study cards in the research pop-up
   let closingFromHistory = false;
 
   const homeHash = (slug) => (slug === SOLO ? '#innovation' : '#projects');
@@ -28,8 +30,11 @@ export function initModal() {
     node.removeAttribute('aria-labelledby');
     node.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
     node.querySelector('.popup__title').id = 'popup-title';
+    carousel?.destroy();
     body.replaceChildren(node);
     watchImages(body);
+    const cards = body.querySelector('.carousel');
+    carousel = cards && initCarousel(cards, dialog.querySelector('.popup__frame'));
 
     const solo = slug === SOLO;
     dialog.classList.toggle('is-solo', solo);
@@ -87,6 +92,8 @@ export function initModal() {
     }
     closingFromHistory = false;
     currentSlug = null;
+    carousel?.destroy();
+    carousel = null;
     body.replaceChildren();
     if (opener?.closest('[hidden]')) expandProjects(); // a P/05+ card collapsed behind "See more"
     if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
@@ -101,8 +108,10 @@ export function initModal() {
   dialog.querySelector('.popup__next').addEventListener('click', () => step(1));
   document.addEventListener('keydown', (e) => {
     if (!dialog.open || e.target.closest('input, textarea, select, [contenteditable]')) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.altKey || e.ctrlKey || e.metaKey) return; // Alt+← is the browser's Back
+    const move = carousel ? carousel.step : step;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
   });
 
   // Cards, the Innovation button and the in-dialog "(see Innovation)" link

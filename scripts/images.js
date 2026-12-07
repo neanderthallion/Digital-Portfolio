@@ -16,8 +16,8 @@ const MAX_BYTES = 500 * 1024;
 // extract: crop box in source pixels; pad: extend canvas (white) to reach 4:3
 const JOBS = [
   { out: 'portrait', src: 'Portrait.jpg', kind: 'photo' },
-  { out: 'sample-distribution', src: 'Result.jpg', kind: 'chart',
-    extract: { left: 20, top: 20, width: 2280, height: 1062 } }, // drop the rounded card border
+  { out: 'sample-distribution', src: 'Result.png', kind: 'chart',
+    extract: { left: 6, top: 6, width: 2195, height: 1130 } }, // drop the thin grey border
   { out: 'sparkmind', src: 'Sparkmind.jpg', kind: 'photo' },
   { out: 'reinvintech', src: 'REINVINTECH.JPG', kind: 'photo' },
   { out: 'mindful-odyssey', src: 'The Mindful Odyssey.png', kind: 'chart' }, // poster: keep text crisp
