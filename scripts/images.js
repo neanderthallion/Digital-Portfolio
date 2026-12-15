@@ -18,16 +18,29 @@ const JOBS = [
   { out: 'portrait', src: 'Portrait.jpg', kind: 'photo' },
   { out: 'sample-distribution', src: 'Result.png', kind: 'chart',
     extract: { left: 6, top: 6, width: 2195, height: 1130 } }, // drop the thin grey border
-  { out: 'sparkmind', src: 'Sparkmind.jpg', kind: 'photo' },
-  { out: 'reinvintech', src: 'REINVINTECH.JPG', kind: 'photo' },
-  { out: 'mindful-odyssey', src: 'The Mindful Odyssey.png', kind: 'chart' }, // poster: keep text crisp
+  { out: 'sparkmind', src: 'VTEC-Sparkmind.jpg', kind: 'photo' },
+  { out: 'vtec-cover', src: 'VTEC-cover.JPG', kind: 'photo' },
+  { out: 'vtec-robot', src: 'VTEC-robot.png', kind: 'photo' },
+  { out: 'vtec-vinsteam', src: 'VTEC-VINSTEAM.webp', kind: 'photo',
+    extract: { left: 24, top: 46, width: 910, height: 594 } }, // drop the Facebook viewer buttons
+  { out: 'vtec-reinvintech', src: 'VTEC-REINVINTECH.svg', kind: 'photo' },
+  { out: 'vtec-tree', src: 'VTEC-tree.png', kind: 'photo' },
+  { out: 'vtec-charity', src: 'VTEC-charity.webp', kind: 'photo' },
+  { out: 'mindful-odyssey', src: 'TMO-cover.png', kind: 'chart' }, // poster: keep text crisp
+  { out: 'tmo-stress', src: 'TMO-stress.svg', kind: 'photo' },
+  { out: 'tmo-bwn', src: 'TMO-BWN.png', kind: 'photo' },
+  { out: 'tmo-webinar', src: 'TMO-webinar.png', kind: 'chart',
+    extract: { left: 412, top: 75, width: 997, height: 561 } }, // the slide only, not the editor
   { out: 'slumbering', src: 'Slumbering.svg', kind: 'photo', density: 144 }, // rasterise SVG sharply
-  { out: 'gesturegame', src: 'Gesturegame.jpg', kind: 'photo'},
-  { out: 'gesturegame-card', src: 'Gesturegame.jpg', kind: 'photo',
-    extract: { left: 1322, top: 46, width: 596, height: 447 } }, // webcam view only
-  { out: 'insomnia-shap', src: 'Insomnia.png', kind: 'chart' },
-  { out: 'insomnia-shap-card', src: 'Insomnia.png', kind: 'chart',
-    extract: { left: 0, top: 82, width: 1040, height: 376 }, padTo43: true }, // top-ranked features
+  { out: 'gesturegame', src: 'Gesturegame.png', kind: 'photo' },
+  { out: 'ds-obesity', src: 'DS-Obesity.png', kind: 'chart',
+    extract: { left: 0, top: 0, width: 1397, height: 1025 } }, // file list and results, no chat sidebar
+  { out: 'ds-shap', src: 'DS-SHAP.png', kind: 'chart' },
+  { out: 'ds-shap-card', src: 'DS-SHAP.png', kind: 'chart',
+    extract: { left: 0, top: 0, width: 1350, height: 900 }, padTo43: true }, // whole chart fits the 4:3 card
+  { out: 'ds-doomscroll', src: 'DS-doomscroll.png', kind: 'chart' },
+  { out: 'ds-filter', src: 'DS-filter.png', kind: 'chart' },
+  { out: 'ds-fatigue', src: 'DS-fatigue.png', kind: 'chart' },
   { out: 'petite', src: 'Petite.png', kind: 'chart' }, // full screenshot: normal scaling, not pixel-art
 ];
 

@@ -8,6 +8,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export function initModal() {
   const dialog = document.getElementById('popup');
+  const frame = dialog.querySelector('.popup__frame');
+  const bar = initRevealBar(frame, dialog.querySelector('.popup__bar'));
   const body = dialog.querySelector('.popup__body');
   const counter = dialog.querySelector('.popup__counter');
   const articles = new Map([...document.querySelectorAll('.popup-article')].map((a) => [a.dataset.slug, a]));
@@ -17,7 +19,7 @@ export function initModal() {
   let currentSlug = null;
   let pendingSlug = null; // target of an in-flight cross-fade
   let opener = null;
-  let carousel = null; // study cards in the research pop-up
+  let carousel = null; // project activities
   let closingFromHistory = false;
 
   const homeHash = (slug) => (slug === SOLO ? '#innovation' : '#projects');
@@ -34,7 +36,7 @@ export function initModal() {
     body.replaceChildren(node);
     watchImages(body);
     const cards = body.querySelector('.carousel');
-    carousel = cards && initCarousel(cards, dialog.querySelector('.popup__frame'));
+    carousel = cards && initCarousel(cards, frame, bar.sync);
 
     const solo = slug === SOLO;
     dialog.classList.toggle('is-solo', solo);
@@ -43,7 +45,8 @@ export function initModal() {
   }
 
   function focusTitle() {
-    dialog.querySelector('.popup__frame').scrollTop = 0;
+    frame.scrollTop = 0;
+    bar.show();
     dialog.querySelector('#popup-title').focus({ preventScroll: true });
   }
 
@@ -149,6 +152,24 @@ export function initModal() {
   } else if (initial && !document.getElementById(initial)) {
     window.scrollTo(0, 0); // unknown hash: ignore
   }
+}
+
+// Pop-up bar: slides away on scroll down, returns on scroll up, at the top,
+// and whenever keyboard focus reaches it
+function initRevealBar(frame, bar) {
+  let last = 0;
+  const set = (hidden) => frame.classList.toggle('is-bar-hidden', hidden);
+  const sync = () => { last = frame.scrollTop; };
+  const show = () => { set(false); sync(); };
+  frame.addEventListener('scroll', () => {
+    const y = frame.scrollTop;
+    if (y <= bar.offsetHeight || bar.contains(document.activeElement)) return show();
+    if (Math.abs(y - last) < 6) return; // ignore jitter
+    set(y > last);
+    last = y;
+  }, { passive: true });
+  bar.addEventListener('focusin', show);
+  return { show, sync };
 }
 
 // ImageFrame error state: keep the frame, show "Image unavailable" + alt

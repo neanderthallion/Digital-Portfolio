@@ -1,0 +1,535 @@
+PORTFOLIO UPDATE INSTRUCTIONS — PROJECTS SECTION
+Site: Digital-Portfolio (neanderthallion.github.io/Digital-Portfolio)
+Repo folder: Documents/Uni_Application/Digital portfolio
+Date of this spec: 14 Dec 2026
+
+
+===============================================================
+0. WHAT TO DO
+===============================================================
+Rebuild the Projects section of the one-page portfolio using the
+content below. Four projects. Each project gets:
+
+  - ONE card in the grid: image, name, one teaser line, 2-3 chips
+  - ONE pop-up (hash route) with the structure in section 2
+
+Rules:
+  - Use the copy below VERBATIM. Do not rewrite it.
+  - Do not invent facts, numbers, dates, roles or links.
+  - Anything marked [NEEDS ASSET] or [OPEN] must not be shipped as
+    placeholder text. Hide the element until the asset exists.
+  - Keep the existing dark x-ray visual direction, accent colour,
+    typography, accessibility and reduced-motion behaviour.
+
+
+===============================================================
+1. CARD CHANGES
+===============================================================
+Current bug: each card prints its teaser twice (once after the
+title, once after an arrow). Print it ONCE.
+
+New card anatomy, top to bottom:
+  1. Cover image
+  2. Mono index (P/01 .. P/04)
+  3. Project name
+  4. Teaser line (one sentence, below)
+  5. Chip row (2-3 chips, below)
+
+Chips are small pills, 1px border, mono uppercase label, no
+background fill. They are decorative labels, not links.
+
+On touch devices the teaser and chips are always visible.
+On desktop, keep the existing slide-up hover panel.
+
+P/01  VTEC                 cover: VTEC-cover.JPG
+P/02  The Mindful Odyssey  cover: TMO-cover.png
+P/03  Slumbering           cover: Slumbering.svg
+P/04  DS-in-the-making     cover: DS-SHAP.png
+
+
+===============================================================
+2. POP-UP STRUCTURE
+===============================================================
+Order inside every project pop-up:
+
+  1. Sticky top bar: close, previous, next, counter
+  2. Cover image
+  3. Project name
+  4. Card teaser line
+  5. Chip row
+  6. Role table (VTEC and The Mindful Odyssey only)
+         columns: Position | Time | Status
+  7. "Why" paragraph
+  8. "Snapshot" line (VTEC and The Mindful Odyssey only)
+  9. Activity carousel with thumbnails
+ 10. Link buttons (hide any link that does not exist)
+
+Activity carousel: one slide per activity. Image on top, then
+below the image:
+      Activity name + date
+      Description
+      My role
+      Result
+      Learned
+Not every activity has every field. Render only the fields that
+have text. Two activities in The Mindful Odyssey are navigation
+cards instead and have a button, not the fields above.
+
+Slumbering also has an "About the app" block after its carousel,
+built as four tabs in the same style as the Innovation section
+(click a tab to expand, click again to collapse).
+
+
+===============================================================
+3. PROJECT P/01 — VTEC (Vinschool Technology Club)
+===============================================================
+Hash: #vtec
+Cover image: VTEC-cover.JPG
+
+TEASER:
+I lead VTEC, Vinschool's student technology club, to bring
+students together to explore AI, robotics and practical
+technology through competitions, events and projects.
+
+CHIPS: Technology club | Leadership | Event organization
+
+ROLE TABLE:
+  Member of the Expertise Department | Sep 2024-May 2025 | Prior
+  President                          | Jul 2025-present  | Ongoing
+
+WHY:
+VTEC is a student-led technology club at Vinschool. I joined to
+help build a community where students can explore technology
+together and turn what they learn into practical projects.
+
+SNAPSHOT:
+Around 50 members aged 15-17 across two campuses.
+
+--- Activity 1 --------------------------------------------
+Name: VinSTEM Challenge at STEM Open Day
+Date: Jan 2025
+Image: VTEC-robot.png
+Alt: Teams at the VinSTEM Challenge, Minh Anh standing in the middle
+Link: https://vjst.vn/stem-open-day-ngay-hoi-khoa-hoc-cong-nghe-danh-cho-hoc-sinh-ha-noi-68648.html
+  (label this link "News article")
+Description: A mission-based robotics competition for students
+from different Vinschool campuses, held at STEM Open Day, a
+science and technology day for Hanoi students.
+My role: Referee, ensuring teams followed the competition rules
+and resolving questions about the regulations.
+Result: Over 150 participants from different Vinschool campuses.
+Learned: Applying competition rules consistently and judging
+under time pressure.
+
+--- Activity 2 --------------------------------------------
+Name: VinSTEAM competition and fair
+Date: May 2025
+Image: VTEC-VINSTEAM.webp
+Alt: VTEC booth activity at the VinSTEAM fair
+Link: https://www.facebook.com/share/p/1HYgJusw64/
+  (label this link "Facebook post")
+Description: VinSTEAM Innovations, a technology-solution
+competition that finds representatives for the city's Science and
+Technology competition, plus the VinSTEAM fair where VTEC ran a
+booth.
+My role:
+  - Developed the plan and led the organization of the competition.
+  - Managed the VTEC booth and worked with a team of students from
+    Hanoi University of Science and Technology.
+Result: 20+ teams entered the competition. The booth offered 3D
+printing, laser cutting and robot activities to 300+ students in
+grades 6-10.
+Learned: Event planning, team coordination and running a booth
+with partner students.
+
+--- Activity 3 --------------------------------------------
+Name: REINVINTECH
+Date: Mar-May 2026
+Image: VTEC-REINVINTECH.JPG
+Alt: Preliminary round of REINVINTECH 2026, students taking
+AI-competency assessments on GMetrix
+Description: An AI competition run by VTEC where students test
+their AI proficiency and build solutions for well-being.
+My role: Drafted the proposal and execution plan, co-developed the
+content (theme, format and structure) so it suits all grades, and
+coordinated club members during delivery.
+Result: Nearly 100 registrations. Eight teams completed working
+products. About 10 former candidates later applied to join VTEC.
+Learned: Content design for mixed age groups, event planning and
+team coordination.
+
+--- Activity 4 --------------------------------------------
+Name: SPARKMIND Festival
+Date: May 2026
+Image: Sparkmind.jpg
+Alt: Activity booths at SPARKMIND Festival
+Description: A STEM fair featuring AI, robotics and drones for
+Vinschool students and family, delivered by VTEC.
+My role:
+  - Conceptualized the festival theme and activity plan and
+    directed the organizing committee.
+  - Partnered with the IT department and vendors to coordinate
+    event logistics and technical programming.
+Result: 200+ attendees and over VND 70 million in sponsorship.
+Learned: Start with the goal everyone shares, then work toward a
+practical compromise. Also sponsorship coordination and
+stakeholder communication.
+
+--- Activity 5 --------------------------------------------
+Name: Wishing tree
+Date: Oct-Nov 2026
+Image: VTEC-tree.png
+Alt: Digital wishing tree, delivered by VTEC
+Links:
+  Website  https://vtec.codes/
+  Video    https://www.facebook.com/share/v/1A2K73Kv1c/
+Description: A website shaped like a digital wishing tree, where
+students sent wishes and thanks to teachers for Vietnamese
+Teachers' Day. Each wish hangs on the tree as a leaf.
+My role: Came up with the idea (wishes hanging as tree leaves) and
+coordinated tasks across the team.
+Result: 171 wishes received.
+Learned: Idea generation and task coordination across a team.
+
+--- Activity 6 --------------------------------------------
+Name: Computers for Nam Dinh
+Date: Dec 2026
+Image: VTEC-charity.webp
+Alt: VTEC members preparing laptops, Minh Anh on the far left
+Description: A volunteer initiative that brings 50 retired school
+laptops back into service for students in Nam Dinh who lack
+reliable access to computers.
+My role:
+  - Prepared laptops for reassignment by wiping leftover school
+    files and resetting user partitions.
+  - Cleared old admin locks and credentials using standard
+    procedures.
+Result: 50 laptops prepared and handed over to the school's GCED
+department, which delivers them to students in Nam Dinh.
+Learned: Basic computer maintenance, including clearing data and
+resetting partitions and credentials.
+
+[OPEN] The "My role" wording above can read as bypassing security.
+Before publishing, the student should confirm the laptops were
+school-owned and the work was approved, and reword if needed. Do
+not reword it yourself.
+
+Use the Vietnamese spelling "Nam Dinh" with correct diacritics
+(Nam Djinh -> use the proper character) throughout.
+
+
+===============================================================
+4. PROJECT P/02 — The Mindful Odyssey
+===============================================================
+Hash: #mindful-odyssey
+Cover image: TMO-cover.png
+
+TEASER:
+I founded and lead a student well-being initiative that supports
+students with stress and sleep through workshops, weekly
+mindfulness sessions and a school sleep study.
+
+CHIPS: Well-being | Initiative | Research
+
+ROLE TABLE:
+  Founder and leader | Dec 2024-present | Ongoing
+
+WHY:
+During exam periods, I saw friends struggling with stress and poor
+sleep, but there was no regular space at school to practise simple
+coping strategies together.
+
+SNAPSHOT:
+Top 100 out of about 5,000 initiatives in the Vinschool Well-being
+Initiatives, in two consecutive years.
+
+--- Activity 1 --------------------------------------------
+Name: Stress management workshop
+Date: Mar 2025
+Image: TMO-stress.svg
+Alt: Participants practising simple yoga poses during the stress
+management workshop
+Description: A workshop that guided students to identify emotions
+and causes of stress, and methods for managing stress positively.
+My role:
+  - Developed the core themes and collaborated closely with the
+    School Psychology Office to design the content and detailed
+    execution plan.
+  - Managed on-site operations to ensure a smooth, engaging
+    experience for participants.
+Result: 30 attendees, and 90% rated the session above 8/10.
+Learned: Workshop facilitation and co-planning.
+
+--- Activity 2 --------------------------------------------
+Name: BewellNest
+Date: Sep 2025-present
+Image: TMO-BWN.png
+Alt: BewellNest session, students practising origami folding
+Description: A weekly 30-minute session with light movement, games
+and open conversation, run with the School Psychology Office.
+My role: Started and hosted BewellNest sessions with the School
+Psychology Office.
+Result: 20-25 regular members. 92% of participants rated the
+effectiveness of club activities in improving mood on a scale of
+8 to 10.
+Learned: A single event raises awareness, but long-term habits
+need a consistent space to grow. Also initiative design, student
+engagement and working with school support staff.
+
+--- Activity 3 (navigation card) ---------------------------
+Name: Slumbering
+Date: Jun-Aug 2026
+Image: Slumbering.svg
+Description: An Android sleep-habit app that I designed and built
+independently, using AI as a development aid. It was tried by
+several BewellNest members and other students.
+Button: "See details" -> closes this pop-up and opens #slumbering
+
+--- Activity 4 (navigation card) ---------------------------
+Name: Sleep study
+Date: Aug-Nov 2026
+Image: Result.png
+Description: A school-wide survey of student sleep quality and an
+eight-week BewellNest pilot that explores whether weekly
+mindfulness is linked to self-reported sleep.
+Button: "See details" -> closes this pop-up and opens the
+Innovation section (#research)
+
+--- Activity 5 --------------------------------------------
+Name: Webinar for Vinschool Innovation Scholarship students
+Date: 6 Dec 2026
+Image: TMO-webinar.png
+Link: https://vinschool.edu.vn/news_event/vinschool-cong-bo-chuong-trinh-hoc-bong-kien-tao-2026/
+  (label this link "Vinschool Innovation Scholarship 2026")
+Description: A webinar for about 50 students from the Vinschool
+Innovation Scholarship programme.
+My role: Presenter. I addressed common misconceptions and shared
+my experience of carrying out a well-being initiative project,
+drawing on The Mindful Odyssey.
+Result: Presented to about 50 students. Students reported that the
+presentation was easy to understand and helpful.
+Learned: Public speaking and explaining project work clearly.
+
+[OPEN] Several images in this project show recognisable students.
+Do not publish them until consent is confirmed or faces are
+blurred. If an image is not cleared, render the activity without
+its image rather than with a placeholder.
+
+
+===============================================================
+5. PROJECT P/03 — Slumbering
+===============================================================
+Hash: #slumbering
+Cover image: Slumbering.svg
+No role table.
+
+TEASER:
+I designed and built a Vietnamese Android app that helps students
+form healthier sleep habits through small nightly goals, morning
+check-ins, sleep tracking and relaxing sounds.
+
+CHIPS: Sleep app | Android | Independent build
+
+WHY:
+Many students know what healthy sleep habits look like but find it
+difficult to follow them consistently. I wanted to design a tool
+that makes small changes easier to practise without turning missed
+goals into a source of guilt.
+
+--- Main entry --------------------------------------------
+Name: Slumbering
+Date: Jun-Aug 2026
+Images: four app screens in a carousel — nightly goals, morning
+check-in, the Journey screen, and playing sounds
+Links:
+  GitHub        https://github.com/neanderthallion/Slumbering_v2
+  Download APK  https://github.com/neanderthallion/Slumbering_v2/releases/tag/Slumbering_v2.1.2
+Description: A minimalist sleep app in Vietnamese that helps
+students build healthy sleep habits through supportive feedback.
+My role: Designed and built the app independently, using AI as a
+development aid. After feedback raised questions about the
+scientific basis and the number of features, I simplified the
+first version.
+Result: Shared publicly and updated in response to user feedback.
+Tried by several BewellNest members and other students, 7 users in
+total.
+Learned: A smaller set of clearly explained features can be more
+useful than a crowded app. Also designing for a specific user
+group, simplifying features from feedback and mobile app
+development.
+
+--- "About the app" block ----------------------------------
+Render as four collapsible tabs, same interaction as the
+Innovation section. Tab labels and contents:
+
+TAB 1 — User journey
+  1. Personalise. Choose a name and a theme.
+  2. Evening. Set a bedtime and two or three editable goals.
+  3. Morning. Check in, then confirm the bedtime and the goals
+     completed.
+
+TAB 2 — Other features
+  - Streaks and badges that reward consistency
+  - Journey screen showing goal completion and recorded bedtime
+  - A simple recommendation based on average bedtime and
+    regularity, measured by standard deviation
+
+TAB 3 — Front end
+  - React Navigation, so transitions match the native Android UI
+  - Expo (Managed) with expo-dev-client
+  - TypeScript in strict mode with React Native Testing Library,
+    so UI components are tested from the user's point of view
+
+TAB 4 — Back end
+  - Serverless. There is no backend server.
+  - Data stays on the phone. Users manage it and can export it as
+    a file to share or back up themselves.
+  - Expo modules handle the calls to the operating system's native
+    APIs.
+  - Sound files are hosted on GitHub and downloaded on first tap.
+
+IMPORTANT: the current live site describes Slumbering as
+"AI-assisted" and shares an intro paragraph with DS-in-the-making.
+Remove that shared paragraph from Slumbering and use only the copy
+above.
+
+
+===============================================================
+6. PROJECT P/04 — DS-in-the-making
+===============================================================
+Hash: #ds-in-the-making
+Cover image: DS-SHAP.png
+No role table.
+
+TEASER:
+I practise data science on public health datasets, using machine
+learning and statistics to explore how everyday habits relate to
+health outcomes.
+
+CHIPS: Data science | Machine learning | Health data
+
+WHY:
+Before analysing my own survey data, I wanted to practise
+connecting everyday habits with health-related outcomes using
+public datasets.
+
+LINK (applies to the whole project):
+  GitHub  https://github.com/neanderthallion/DS-in-the-making
+
+The current live site reuses the Slumbering "I build small,
+self-directed technology products..." intro here. DELETE it. This
+project is data analysis, not an app. The WHY above replaces it.
+
+--- Activity 1 --------------------------------------------
+Name: Obesity risk model
+Image: DS-Obesity.png
+Alt: Prediction results of the obesity risk model
+Description: A Random Forest classifier that predicts obesity
+level from a public obesity dataset, checked with five-fold
+cross-validation.
+Result: About 90% accuracy.
+Learned: Classification modelling and five-fold cross-validation.
+
+--- Activity 2 --------------------------------------------
+Name: What drives sleep disorders
+Image: DS-SHAP.png
+Alt: SHAP chart of the features most linked to insomnia
+Description: A Random Forest classifier on a sleep and lifestyle
+dataset, using SHAP to see how each variable shapes predictions
+across three outcomes: insomnia, sleep apnea, and no sleep
+disorder.
+Result: Ranked charts of the most influential features on sleep
+disorders.
+Learned: Explaining model predictions with SHAP.
+
+--- Activity 3 --------------------------------------------
+Name: Screen time and REM sleep
+Image: DS-doomscroll.png
+Description: A model of how screen time before bed relates to REM
+sleep, using a sleep debt and screen-time dataset.
+Result: A broad trend, but not reliable for individual
+predictions.
+Learned: A clear trend across a group does not guarantee accurate
+predictions for one person.
+
+--- Activity 4 --------------------------------------------
+Name: Blue-light filter and next-day fatigue
+Image: DS-filter.png
+Description: t-tests that explore whether a blue-light filter is
+linked to less next-day fatigue among high-brightness phone users,
+in the same dataset.
+Result: A line chart comparing fatigue with the filter on and off.
+Learned: Running and interpreting t-tests.
+
+--- Activity 5 --------------------------------------------
+Name: Predicting next-day fatigue
+Image: DS-fatigue.png
+Description: A comparison of XGBoost and Random Forest models for
+predicting next-day fatigue, in the same dataset.
+Result: XGBoost reached R-squared about 0.83, explaining about 83%
+of the variation in next-day fatigue in this dataset.
+Learned: Regression modelling and comparing two models. Public
+datasets often arrive tidy. Real survey responses need much more
+careful cleaning.
+
+
+===============================================================
+7. OTHER SITE-WIDE FIXES
+===============================================================
+7.1  Projects heading currently reads "Projects(04)". Add a space:
+     "Projects (04)".
+
+7.2  The Innovation section and any other place that states the
+     sleep study numbers must use these figures and no others:
+       581 students surveyed
+       340 responses analysed
+       20 pilot participants, 14 valid and analysed
+       matched-pair control group
+     Remove any wording that says there was no comparison group.
+     Remove "about 600 students surveyed".
+
+7.3  Where the sleep study role is named, use "Researcher".
+
+7.4  Use bigger pop-up screen that spans almost the whole screen, use reveal-on-scroll navigation bar instead of sticky or fixed
+
+
+===============================================================
+8. ASSETS
+===============================================================
+All images live in DP_Assets/Images/ and are built into
+public/img/ and dist/img/ with the existing responsive pipeline
+(WebP + fallback, 480 / 960 / 1440w, each under 500 KB).
+
+Confirmed present:
+  Insomnia.png, Petite.png, REINVINTECH.JPG, Slumbering.svg,
+  Sparkmind.jpg, VTEC-charity.webp, VTEC-robot.png,
+  VTEC-tree.png, VTEC-VINSTEAM.webp
+
+Referenced by this spec but NOT confirmed present — check before
+building, and if one is missing, report it instead of substituting
+another image:
+  VTEC-cover.JPG, VTEC-REINVINTECH.JPG, TMO-cover.png,
+  TMO-stress.svg, TMO-BWN.png, TMO-webinar.png, Result.png,
+  DS-Obesity.png, DS-SHAP.png, DS-doomscroll.png, DS-filter.png,
+  DS-fatigue.png
+  Slumbering app screens (four screenshots for the carousel)
+
+Note: the repo currently builds "insomnia-shap" and "petite"
+image variants. Petite is no longer one of the four projects.
+Leave its files in place but do not render a Petite card.
+
+
+===============================================================
+9. ACCEPTANCE CHECKS
+===============================================================
+  - Each card shows its teaser exactly once
+  - Each card shows 2-3 chips
+  - All four hash links open the right pop-up when pasted fresh
+  - Previous / Next cycles through all four and wraps
+  - Carousel is keyboard operable; thumbnails are focusable
+  - Slumbering "About the app" tabs open and close by keyboard
+  - No [OPEN] or [NEEDS ASSET] text appears in the output
+  - No dead link buttons
+  - No horizontal scroll at 320px
+  - Reduced motion: no slide, no lift, no carousel autoplay
+  - Lighthouse: Accessibility 100, Performance 90+ on mobile

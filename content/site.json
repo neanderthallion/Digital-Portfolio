@@ -2,7 +2,7 @@
   "meta": {
     "title": "Luong Minh Anh · Data Science × Health Science",
     "description": "Turning numbers into better health decisions.",
-    "publishDate": "Dec 7, 2026",
+    "publishDate": "Dec 15, 2026",
     "ogImage": "https://neanderthallion.github.io/Digital-Portfolio/img/portrait-960.jpg"
   },
   "flags": {
@@ -65,10 +65,10 @@
     "heading": "Projects",
     "subheading": "Click a card to see the details",
     "items": [
-      { "slug": "vtec", "index": "P/01", "name": "VTEC", "image": "reinvintech", "desc": "I lead a technology club that brings students together to explore AI, robotics, and practical technology through competitions, events, and collaborative projects." },
-      { "slug": "mindful-odyssey", "index": "P/02", "name": "The Mindful Odyssey", "image": "mindful-odyssey", "desc": "I founded a student well-being initiative addressing stress and sleep through workshops, weekly mindfulness sessions, and a school-based study of student sleep habits." },
-      { "slug": "slumbering", "index": "P/03", "name": "Slumbering", "image": "slumbering", "desc": "I built a Vietnamese-language Android app that helps students develop healthier sleep habits through small nightly goals, morning check-ins, sleep tracking, and relaxing sounds." },
-      { "slug": "ds-in-the-making", "index": "P/04", "name": "DS-in-the-making", "image": "insomnia-shap-card", "desc": "I practiced exploring public datasets with machine learning and statistical analysis to investigate how lifestyle factors relate to health outcomes." }
+      { "slug": "vtec", "index": "P/01", "name": "Vinschool Technology Club", "image": "vtec-cover" },
+      { "slug": "mindful-odyssey", "index": "P/02", "name": "The Mindful Odyssey", "image": "mindful-odyssey" },
+      { "slug": "slumbering", "index": "P/03", "name": "Slumbering", "image": "slumbering" },
+      { "slug": "ds-in-the-making", "index": "P/04", "name": "DS-in-the-making", "image": "ds-shap-card" }
     ]
   },
   "innovation": {
@@ -79,9 +79,9 @@
     ],
     "note": "New versions will be updated.",
     "stats": [
-      { "value": "~600", "caption": "students surveyed", "sr": "About 600 students surveyed" },
-      { "value": "~20", "caption": "pilot participants", "sr": "Around 20 pilot participants" },
-      { "value": "8", "caption": "weeks", "sr": "8 weeks" }
+      { "value": "581", "caption": "students surveyed", "sr": "581 students surveyed" },
+      { "value": "340", "caption": "responses analysed", "sr": "340 responses analysed" },
+      { "value": "20", "caption": "pilot participants, 14 valid and analysed", "sr": "20 pilot participants, 14 valid and analysed" }
     ],
     "buttons":[
       { "label": "See study details", "href": "#research", "primary": true },
@@ -111,51 +111,184 @@
   "popups": [
     {
       "slug": "vtec",
-      "title": "VTEC (Vinschool Technology Club)",
-      "image": { "id": "reinvintech", "alt": "Award ceremony of REINVINTECH 2026, delivered by VTEC" },
-      "roleDates": "Member of the Expertise Department, Sep 2024-May 2025 · President, Jul 2025-present",
-      "rows": [
-        { "label": "Why", "text": "VTEC is the only student-led technology club at Vinschool. I joined to help build a community where students can explore technology together and turn what they learn into practical projects." },
-        { "label": "What I did", "list": "Refereed the VinSTEM robotics challenge (Jan 2025) · Led the VinSTEAM Innovations competition and the club's booth at STEAM fair (May 2025) · Co-developed content and led the organization of REINVINTECH, an AI competition focused on well-being (Mar-May 2026) · Coordinated with teachers, sponsors, and vendors to deliver SPARKMIND Festival, featuring AI, robotics, and drones (May 2026)" },
-        { "label": "Results", "list": "Around 50 members aged 15-17 across two campuses · Nearly 100 registrations for REINVINTECH, with eight teams completing working products · More than 200 SPARKMIND attendees and over VND 70 million in sponsorship · 150+ VinSTEM participants · 20+ teams in VinSTEAM Innovations · Around 10 former REINVINTECH candidates later applied to join VTEC" },
-        { "image": { "id": "sparkmind", "alt": "SPARKMIND festival 2026, delivered by VTEC" } },
-        { "label": "Skills", "list": "Project planning · Team coordination · Event delivery · Stakeholder communication · Sponsorship coordination" },
-        { "label": "Lesson", "text": "Start with the goal everyone shares, then work toward a practical compromise." }
+      "title": "Vinschool Technology Club (VTEC)",
+      "image": { "id": "vtec-cover", "alt": "Award ceremony of REINVINTECH 2026, delivered by VTEC" },
+      "teaser": "I lead VTEC, Vinschool's student technology club, to bring students together to explore AI, robotics and practical technology through competitions, events and projects.",
+      "chips": ["Technology club", "Leadership", "Event organization"],
+      "roles": [
+        { "position": "Member of the Expertise Department", "time": "Sep 2024-May 2025", "status": "Prior" },
+        { "position": "President", "time": "Jul 2025-present", "status": "Ongoing" }
       ],
-      "links": [
-        { "label": "VTEC fanpage", "href": "https://www.facebook.com/share/p/1Dy6q2RySU/" }
+      "why": "I am interested in staying up-to-date on new technologies and learning how to apply them to solve problems around me. I joined to help build a community where students can explore technology together and turn what they learn into practical projects.",
+      "snapshot": "Responsible for organizing the school-level STEM fair and actively participating at Vinschool Times City and Vinschool The Harmony.",
+      "activities": [
+        {
+          "name": "VinSTEM Challenge at STEM Open Day",
+          "date": "Jan 2025",
+          "image": { "id": "vtec-robot", "alt": "Teams at the VinSTEM Challenge, Minh Anh standing in the middle" },
+          "description": "A mission-based robotics competition for students from different Vinschool campuses, held at STEM Open Day, a science and technology day for Hanoi students.",
+          "role": "Referee, ensuring teams followed the competition rules and resolving questions about the regulations.",
+          "result": "Over 150 participants from different Vinschool campuses.",
+          "learned": "Applying competition rules consistently and judging under time pressure.",
+          "links": [{ "label": "News article", "href": "https://vjst.vn/stem-open-day-ngay-hoi-khoa-hoc-cong-nghe-danh-cho-hoc-sinh-ha-noi-68648.html" }]
+        },
+        {
+          "name": "VinSTEAM competition and fair",
+          "date": "May 2025",
+          "image": { "id": "vtec-vinsteam", "alt": "VTEC booth activity at the VinSTEAM fair" },
+          "description": "VinSTEAM Innovations, a technology-solution competition that finds representatives for the city's Science and Technology competition, plus the VinSTEAM fair where VTEC ran a booth.",
+          "role": [
+            "Developed the plan and led the organization of the competition.",
+            "Managed the VTEC booth and worked with a team of students from Hanoi University of Science and Technology."
+          ],
+          "result": "20+ teams entered the competition. The booth offered 3D printing, laser cutting and robot activities to 300+ students in grades 6-10.",
+          "learned": "Event planning, team coordination and running a booth with partner students.",
+          "links": [{ "label": "Facebook post", "href": "https://www.facebook.com/share/p/1HYgJusw64/" }]
+        },
+        {
+          "name": "REINVINTECH",
+          "date": "Mar-May 2026",
+          "image": { "id": "vtec-reinvintech", "alt": "Preliminary round of REINVINTECH 2026, students taking AI-competency assessments on GMetrix" },
+          "description": "An AI competition run by VTEC where students test their AI proficiency and build solutions for well-being.",
+          "role": "Drafted the proposal and execution plan, co-developed the content (theme, format and structure) so it suits all grades, and coordinated club members during delivery.",
+          "result": "Nearly 100 registrations. Eight teams completed working products. About 10 former candidates later applied to join VTEC.",
+          "learned": "Content design for mixed age groups, event planning and team coordination."
+        },
+        {
+          "name": "SPARKMIND Festival",
+          "date": "May 2026",
+          "image": { "id": "sparkmind", "alt": "Activity booths at SPARKMIND Festival" },
+          "description": "A STEM fair featuring AI, robotics and drones for Vinschool students and family, delivered by VTEC.",
+          "role": [
+            "Conceptualized the festival theme and activity plan and directed the organizing committee.",
+            "Partnered with the IT department and vendors to coordinate event logistics and technical programming."
+          ],
+          "result": "200+ attendees and over VND 70 million in sponsorship.",
+          "learned": "Start with the goal everyone shares, then work toward a practical compromise. Also sponsorship coordination and stakeholder communication."
+        },
+        {
+          "name": "Wishing tree",
+          "date": "Oct-Nov 2026",
+          "image": { "id": "vtec-tree", "alt": "Digital wishing tree, delivered by VTEC" },
+          "description": "A website shaped like a digital wishing tree, where students sent wishes and thanks to teachers for Vietnamese Teachers' Day. Each wish hangs on the tree as a leaf.",
+          "role": "Came up with the idea (wishes hanging as tree leaves) and coordinated tasks across the team.",
+          "result": "171 wishes received.",
+          "learned": "Idea generation and task coordination across a team.",
+          "links": [
+            { "label": "Website", "href": "https://vtec.codes/" },
+            { "label": "Video", "href": "https://www.facebook.com/share/v/1A2K73Kv1c/" }
+          ]
+        },
+        {
+          "name": "Computers for Nam Định",
+          "date": "Dec 2026",
+          "image": { "id": "vtec-charity", "alt": "VTEC members preparing laptops, Minh Anh on the far left" },
+          "description": "A volunteer initiative that brings 50 retired school laptops back into service for students in Nam Định who lack reliable access to computers.",
+          "role": [
+            "Prepared laptops for reassignment by wiping leftover school files and resetting user partitions.",
+            "Cleared old admin locks and credentials using standard procedures."
+          ],
+          "result": "50 laptops prepared and handed over to the school's GCED department, which delivers them to students in Nam Định.",
+          "learned": "Basic computer maintenance, including clearing data and resetting partitions and credentials."
+        }
       ]
     },
     {
       "slug": "mindful-odyssey",
       "title": "The Mindful Odyssey",
       "image": { "id": "mindful-odyssey", "alt": "The Mindful Odyssey initiative sheet: goals, the four project stages with session photos, results and a reflection, with the three members pictured" },
-      "roleDates": "Founder and leader, Dec 2024-present",
-      "rows": [
-        { "label": "Why", "text": "Many students struggled with stress and poor sleep, but these issues often went unaddressed and lacked consistent support mechanisms." },
-        { "label": "What I did", "list": "Co-hosted a workshop on stress management during exam season with two classmates, helping to change students' perceptions of stress and guiding them on strategies to cope with it (Mar 2025) · Planned and organized BewellNest with the School Psychology Office, offering weekly 30-minute sessions with group sharing and mindfulness-based activities, light movement, and open conversation (Sep 2025) · Created content for BewellActs, a short daily physical-activity challenge (Jul 2026) · Began a sleep study to understand student sleep patterns and explore the BewellNest pilot (see Innovation)" },
-        { "label": "Results", "list": "30 workshop attendees, with 90% rating the session above 8/10 · 20-25 students at a typical BewellNest session · BewellActs reached dozens of students daily · Ranked in the Top 100 out of approximately 5,000 initiatives in Vinschool Well-being Initiatives in two consecutive years" },
-        { "label": "Skills", "list": "Initiative design · Student engagement · Workshop facilitation · Collaboration with school support staff · Communicating well-being ideas" },
-        { "label": "Lesson", "text": "A single event raises awareness. Long-term habits need a consistent space to grow." }
+      "teaser": "I founded and lead a student well-being initiative that supports students with stress and sleep through workshops, weekly mindfulness sessions and a school sleep study.",
+      "chips": ["Well-being", "Initiative", "Research"],
+      "roles": [
+        { "position": "Founder and leader", "time": "Dec 2024-present", "status": "Ongoing" }
       ],
-      "links": [
-        { "label": "School post", "href": "https://www.facebook.com/photo/?fbid=1141611564661023&set=pcb.1141651551323691" }
+      "why": "During exam periods, I saw friends struggling with stress and poor sleep, but there was no regular space at school to practise simple coping strategies together.",
+      "snapshot": "Top 100 out of about 5,000 initiatives in the Vinschool Well-being Initiatives, in two consecutive years.",
+      "activities": [
+        {
+          "name": "Stress management workshop",
+          "date": "Mar 2025",
+          "image": { "id": "tmo-stress", "alt": "Participants practising simple yoga poses during the stress management workshop" },
+          "description": "A workshop that guided students to identify emotions and causes of stress, and methods for managing stress positively.",
+          "role": [
+            "Developed the core themes and collaborated closely with the School Psychology Office to design the content and detailed execution plan.",
+            "Managed on-site operations to ensure a smooth, engaging experience for participants."
+          ],
+          "result": "30 attendees, and 90% rated the session above 8/10.",
+          "learned": "Workshop facilitation and co-planning."
+        },
+        {
+          "name": "BewellNest",
+          "date": "Sep 2025-present",
+          "image": { "id": "tmo-bwn", "alt": "BewellNest session, students practising origami folding" },
+          "description": "A weekly 40-minute session with light movement, games and open conversation, run with the School Psychology Office.",
+          "role": "Started and hosted BewellNest sessions with the School Psychology Office.",
+          "result": "20-25 regular members. 92% of participants rated the effectiveness of club activities in improving mood on a scale of 8 to 10.",
+          "learned": "A single event raises awareness, but long-term habits need a consistent space to grow. Also initiative design, student engagement and working with school support staff."
+        },
+        {
+          "name": "Slumbering",
+          "date": "Jun-Aug 2026",
+          "image": { "id": "slumbering", "alt": "Four Slumbering app screens: home with tonight's goals and badges, the Journey log, bedtime and wake-up charts, and sleep sounds" },
+          "description": "An Android sleep-habit app that I designed and built independently, using AI as a development aid. It was tried by several BewellNest members and other students.",
+          "goto": { "label": "See details", "href": "#slumbering" }
+        },
+        {
+          "name": "Sleep study",
+          "date": "Aug-Nov 2026",
+          "image": { "id": "sample-distribution", "alt": "Distribution of sleep quality scores among surveyed students (N = 340)" },
+          "description": "A school-wide survey of student sleep quality and an eight-week BewellNest pilot that explores whether weekly mindfulness is linked to self-reported sleep.",
+          "goto": { "label": "See details", "href": "#research" }
+        },
+        {
+          "name": "Webinar for Vinschool Innovation Scholarship students",
+          "date": "6 Dec 2026",
+          "image": { "id": "tmo-webinar", "alt": "Title slide of the webinar, in Vietnamese: Understanding well-being initiatives" },
+          "description": "A webinar for about 50 students from the Vinschool Innovation Scholarship programme.",
+          "role": "Presenter. I addressed common misconceptions and shared my experience of carrying out a well-being initiative project, drawing on The Mindful Odyssey.",
+          "result": "Presented to about 50 students. Students reported that the presentation was easy to understand and helpful.",
+          "learned": "Public speaking and explaining project work clearly.",
+          "links": [{ "label": "Vinschool Innovation Scholarship 2026", "href": "https://vinschool.edu.vn/news_event/vinschool-cong-bo-chuong-trinh-hoc-bong-kien-tao-2026/" }]
+        }
       ]
     },
     {
       "slug": "slumbering",
       "title": "Slumbering",
+      "date": "Jun-Aug 2026",
       "image": { "id": "slumbering", "alt": "Four Slumbering app screens: home with tonight's goals and badges, the Journey log, bedtime and wake-up charts, and sleep sounds" },
-      "roleDates": "Jun-Aug 2026",
-      "appIntro": true,
-      "rows": [
-        { "label": "Why", "text": "Many students are aware of healthy sleep habits but struggle to maintain them consistently. I wanted to design a tool that makes small changes easier, without the guilt of missing a goal." },
-        { "label": "What it does", "list": "An Android app in Vietnamese · Set small nightly goals for bedtime, winding down, or relaxation · Check in each morning · Track streaks and recent nights on the Journey screen · Earn seven badges · View bedtime charts · Play eight sleep sounds · Set three reminders · Keep all data on the device" },
-        { "label": "Design choices", "list": "A missed goal counts as feedback for the next night · Sound files download on first use to keep the app small · After feedback raised questions about the scientific basis and the number of features, I simplified the first version · Each feature has its own screen, and a short onboarding makes the app easier to understand" },
-        { "label": "Results", "list": "Shared publicly and updated in response to user feedback · Tried by several BewellNest members and other students" },
-        { "label": "Skills", "list": "Designing for a specific user group · Simplifying features from feedback · App development with AI assistance · Publishing a release" },
-        { "label": "Lesson", "text": "A smaller set of clearly explained features can be more useful than a crowded app." }
-      ],
+      "teaser": "I designed and built a Vietnamese Android app that helps students form healthier sleep habits through small nightly goals, morning check-ins, sleep tracking and relaxing sounds.",
+      "chips": ["Android mobile app", "Sleep habit"],
+      "why": "Many students know what healthy sleep habits look like but find it difficult to follow them consistently. I wanted to design a tool that makes small changes easier to practise without turning missed goals into a source of guilt.",
+      "role": "Designed and built the app independently. After feedback raised questions about the scientific basis and the number of features, I simplified the first version.",
+      "result": "Shared publicly and updated in response to user feedback. Tried by several BewellNest members and other students, 7 users in total.",
+      "learned": "A smaller set of clearly explained features can be more useful than a crowded app. Also designing for a specific user group, simplifying features from feedback and mobile app development.",
+      "about": {
+        "heading": "About the app",
+        "tabs": [
+          { "title": "User journey", "ordered": true, "items": [
+            "Personalise. Choose a name and a theme.",
+            "Evening. Set a bedtime and two or three editable goals.",
+            "Morning. Check in, then confirm the bedtime and the goals completed."
+          ] },
+          { "title": "Other features", "items": [
+            "Streaks and badges that reward consistency",
+            "Journey screen showing goal completion and recorded bedtime",
+            "A simple recommendation based on average bedtime and regularity, measured by standard deviation"
+          ] },
+          { "title": "Front end", "items": [
+            "React Navigation, so transitions match the native Android UI",
+            "Expo (Managed) with expo-dev-client",
+            "TypeScript in strict mode with React Native Testing Library, so UI components are tested from the user's point of view"
+          ] },
+          { "title": "Back end", "items": [
+            "Serverless. There is no backend server.",
+            "Data stays on the phone. Users manage it and can export it as a file to share or back up themselves.",
+            "Expo modules handle the calls to the operating system's native APIs.",
+            "Sound files are hosted on GitHub and downloaded on first tap."
+          ] }
+        ]
+      },
       "links": [
         { "label": "GitHub", "href": "https://github.com/neanderthallion/Slumbering_v2" },
         { "label": "Download APK", "href": "https://github.com/neanderthallion/Slumbering_v2/releases/tag/Slumbering_v2.1.2" }
@@ -164,29 +297,46 @@
     {
       "slug": "ds-in-the-making",
       "title": "DS-in-the-making",
-      "image": { "id": "insomnia-shap", "alt": "SHAP chart ranking the features most linked to insomnia in a public sleep and lifestyle dataset" },
-      "roleDates": "Jun 2026-present",
-      "appIntro": true,
-      "rows": [
-        { "label": "Why", "text": "Before analyzing my own survey data, I wanted to practice connecting everyday habits with health-related outcomes using public datasets." },
+      "image": { "id": "ds-shap", "alt": "SHAP chart of the features most linked to insomnia" },
+      "teaser": "I practise data science on public health datasets, using machine learning and statistics to explore how everyday habits relate to health outcomes.",
+      "chips": ["Data science", "Machine learning", "Health data"],
+      "why": "",
+      "activities": [
         {
-          "label": "What I did and results",
-          "groups": [
-            { "dataset": "Obesity dataset", "items": [
-              { "did": "Trained a Random Forest classifier to predict obesity level and evaluated it with five-fold cross-validation", "result": "About 90% accuracy" }
-            ] },
-            { "dataset": "Sleep and lifestyle dataset", "items": [
-              { "did": "Used SHAP with a Random Forest classifier to examine features linked to insomnia and sleep apnea", "result": "A ranked chart of the most influential features" }
-            ] },
-            { "dataset": "Sleep debt and screen-time dataset", "items": [
-              { "did": "Modeled how pre-bedtime screen time relates to REM sleep", "result": "A broad negative trend, but not reliable for individual predictions" },
-              { "did": "Used t-tests to explore whether a blue-light filter was linked to less next-day fatigue among high-brightness phone users", "result": "A line chart comparing fatigue with the filter on and off" },
-              { "did": "Compared XGBoost and Random Forest models for predicting next-day fatigue", "result": "The XGBoost model reached R² ≈ 0.83, explaining about 83% of the variation in next-day fatigue in this dataset" }
-            ] }
-          ]
+          "name": "Obesity risk model",
+          "image": { "id": "ds-obesity", "alt": "Prediction results of the obesity risk model" },
+          "description": "A Random Forest classifier that predicts obesity level from a public obesity dataset, checked with five-fold cross-validation.",
+          "result": "About 90% accuracy.",
+          "learned": "Classification modelling and five-fold cross-validation."
         },
-        { "label": "Skills", "list": "Data cleaning · Classification and regression models · Cross-validation · Explaining models with SHAP · t-tests" },
-        { "label": "Lesson", "text": "Public datasets often arrive tidy. Real survey responses need much more careful cleaning." }
+        {
+          "name": "What drives sleep disorders",
+          "image": { "id": "ds-shap", "alt": "SHAP chart of the features most linked to insomnia" },
+          "description": "A Random Forest classifier on a sleep and lifestyle dataset, using SHAP to see how each variable shapes predictions across three outcomes: insomnia, sleep apnea, and no sleep disorder.",
+          "result": "Ranked charts of the most influential features on sleep disorders.",
+          "learned": "Explaining model predictions with SHAP."
+        },
+        {
+          "name": "Screen time and REM sleep",
+          "image": { "id": "ds-doomscroll", "alt": "Density chart of bedtime phone minutes against REM sleep minutes, with a downward trend line" },
+          "description": "A model of how screen time before bed relates to REM sleep, using a sleep debt and screen-time dataset.",
+          "result": "A broad trend, but not reliable for individual predictions.",
+          "learned": "A clear trend across a group does not guarantee accurate predictions for one person."
+        },
+        {
+          "name": "Blue-light filter and next-day fatigue",
+          "image": { "id": "ds-filter", "alt": "Line chart of mean next-day fatigue by screen brightness, with the blue-light filter on and off" },
+          "description": "t-tests that explore whether a blue-light filter is linked to less next-day fatigue among high-brightness phone users, in the same dataset.",
+          "result": "A line chart comparing fatigue with the filter on and off.",
+          "learned": "Running and interpreting t-tests."
+        },
+        {
+          "name": "Predicting next-day fatigue",
+          "image": { "id": "ds-fatigue", "alt": "Six charts comparing XGBoost and Random Forest: actual against predicted fatigue, residuals, feature importance and bias by score" },
+          "description": "A comparison of XGBoost and Random Forest models for predicting next-day fatigue, in the same dataset.",
+          "result": "XGBoost reached R-squared about 0.83, explaining about 83% of the variation in next-day fatigue in this dataset.",
+          "learned": "Regression modelling and comparing two models. Public datasets often arrive tidy. Real survey responses need much more careful cleaning."
+        }
       ],
       "links": [
         { "label": "GitHub", "href": "https://github.com/neanderthallion/DS-in-the-making" }
@@ -255,7 +405,7 @@
               ] },
               { "title": "Methodology overview", "items": [
                 { "term": "Study 1 (Descriptive Study)", "items": ["Cross-sectional survey", "Used a scale referenced from ASWS (Adolescent Sleep Wake Scale - 33 questions)."] },
-                { "term": "Study 2 (Intervention Pilot)", "items": ["Pre- and post-trial quasi-experimental design with a control group", "BewellNest program (8 sessions, 40 minutes/session)", "Assessment of changes (Pre-test & Post-test)"] }
+                { "term": "Study 2 (Intervention Pilot)", "items": ["Pre- and post-trial quasi-experimental design with a matched-pair control group", "BewellNest program (8 sessions, 40 minutes/session)", "Assessment of changes (Pre-test & Post-test)"] }
               ] }
             ]
           },
@@ -348,7 +498,7 @@
         "heading": "MY EXPERIENCE",
         "rows": [
           { "label": "My role", "text": "Researcher, working with one teammate under the supervision of the School Psychology Office" },
-          { "label": "What I did", "steps": "1. Reviewed existing studies to identify a research gap and wrote proposal and protocol · 2. Prepared the questionnaire (adapted from the Adolescent Sleep-Wake Scale), consent form and assent form · 3. Surveyed 581 students, combining convenient sampling and random sampling · 4. Ran an eight-week pilot with around 20 BewellNest members · 5. Cleaned and described the data; compared patterns by subscale, grade level, and gender." },
+          { "label": "What I did", "steps": "1. Reviewed existing studies to identify a research gap and wrote proposal and protocol · 2. Prepared the questionnaire (adapted from the Adolescent Sleep-Wake Scale), consent form and assent form · 3. Surveyed 581 students, combining convenient sampling and random sampling · 4. Ran an eight-week pilot with 20 BewellNest members · 5. Cleaned and described the data; compared patterns by subscale, grade level, and gender." },
           { "label": "What I learned", "list": "Research-question development · Study design · Data cleaning and data interpretation · Descriptive and inferential statistics" }
         ]
       },

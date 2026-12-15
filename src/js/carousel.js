@@ -1,15 +1,18 @@
-// Study cards: a native scroll-snap track (swipe works by itself) plus
-// buttons, a status line, and a height that follows the active card.
+// Project activities: a native scroll-snap track (swipe works
+// by itself) plus buttons, optional thumbnails, a status line, and a height
+// that follows the active slide. It never moves on its own.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-export function initCarousel(root, scroller) {
+// onJump: called after the carousel itself moves the scroller
+export function initCarousel(root, scroller, onJump = () => {}) {
   const track = root.querySelector('.carousel__track');
   const bar = root.querySelector('.carousel__bar');
   const status = root.querySelector('.carousel__status');
   const prev = root.querySelector('.carousel__prev');
   const next = root.querySelector('.carousel__next');
   const slides = [...track.children];
+  const thumbs = [...root.querySelectorAll('.carousel__thumb')];
   const left = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
 
   let index = 0;
@@ -20,6 +23,10 @@ export function initCarousel(root, scroller) {
   function activate(i) {
     index = i;
     slides.forEach((s, n) => { s.inert = n !== i; });
+    thumbs.forEach((t, n) => {
+      if (n === i) t.setAttribute('aria-current', 'true');
+      else t.removeAttribute('aria-current');
+    });
     status.textContent = `${slides[i].dataset.name} · ${i + 1} / ${slides.length}`;
     // aria-disabled, not disabled: the button keeps keyboard focus at the ends
     prev.setAttribute('aria-disabled', String(i === 0));
@@ -30,12 +37,15 @@ export function initCarousel(root, scroller) {
   // Deep in a long card: bring the start of the new one back under the bar
   function toCardTop() {
     const hidden = bar.getBoundingClientRect().bottom - track.getBoundingClientRect().top;
-    if (hidden > 0) scroller.scrollTop -= hidden;
+    if (hidden <= 0) return;
+    scroller.scrollTop -= hidden;
+    onJump();
   }
 
-  function step(dir) {
-    const i = index + dir;
-    if (i < 0 || i >= slides.length) return;
+  const step = (dir) => goTo(index + dir);
+
+  function goTo(i) {
+    if (i < 0 || i >= slides.length || i === index) return;
     activate(i);
     toCardTop();
     track.scrollTo({ left: left(i), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
@@ -53,6 +63,7 @@ export function initCarousel(root, scroller) {
 
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
+  thumbs.forEach((t, i) => t.addEventListener('click', () => goTo(i)));
 
   // Opening the dialog, resizing and font loading all change card sizes
   let width = 0;

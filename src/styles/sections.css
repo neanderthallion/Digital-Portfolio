@@ -53,6 +53,7 @@
 /* Theme switch sits after the nav on desktop, beside Menu on mobile */
 .topbar__mark { margin-right: auto; white-space: nowrap; }
 @media (max-width: 767px) { .topbar__inner { gap: 12px; } }
+@media (max-width: 359px) { .topbar__inner { gap: 8px; } .topbar__mark { font-size: 0.875rem; } .topbar__menu { padding-inline: 9px; } } /* fits beside the buttons at 320px */
 .topbar__actions { display: flex; align-items: center; gap: 8px; order: 3; }
 .topbar__theme {
   display: inline-grid;

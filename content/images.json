@@ -31,17 +31,6 @@
     "height": 960,
     "pixelated": false
   },
-  "reinvintech": {
-    "ext": "jpg",
-    "widths": [
-      480,
-      960,
-      1440
-    ],
-    "width": 1440,
-    "height": 960,
-    "pixelated": false
-  },
   "slumbering": {
     "ext": "jpg",
     "widths": [
@@ -61,7 +50,7 @@
       1440
     ],
     "width": 1440,
-    "height": 518,
+    "height": 841,
     "pixelated": false
   },
   "gesturegame-card": {
@@ -116,6 +105,169 @@
     ],
     "width": 1440,
     "height": 1018,
+    "pixelated": false
+  },
+  "vtec-cover": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 960,
+    "pixelated": false
+  },
+  "vtec-robot": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      956
+    ],
+    "width": 956,
+    "height": 711,
+    "pixelated": false
+  },
+  "vtec-vinsteam": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      910
+    ],
+    "width": 910,
+    "height": 594,
+    "pixelated": false
+  },
+  "vtec-reinvintech": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 810,
+    "pixelated": false
+  },
+  "vtec-tree": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 717,
+    "pixelated": false
+  },
+  "vtec-charity": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 810,
+    "pixelated": false
+  },
+  "tmo-stress": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 810,
+    "pixelated": false
+  },
+  "tmo-bwn": {
+    "ext": "jpg",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 810,
+    "pixelated": false
+  },
+  "tmo-webinar": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      997
+    ],
+    "width": 997,
+    "height": 561,
+    "pixelated": false
+  },
+  "ds-obesity": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      1397
+    ],
+    "width": 1397,
+    "height": 1025,
+    "pixelated": false
+  },
+  "ds-shap": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      1350
+    ],
+    "width": 1350,
+    "height": 900,
+    "pixelated": false
+  },
+  "ds-shap-card": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      1350
+    ],
+    "width": 1350,
+    "height": 1012,
+    "pixelated": false
+  },
+  "ds-doomscroll": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "width": 1200,
+    "height": 750,
+    "pixelated": false
+  },
+  "ds-filter": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "width": 1200,
+    "height": 750,
+    "pixelated": false
+  },
+  "ds-fatigue": {
+    "ext": "png",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "width": 1440,
+    "height": 810,
     "pixelated": false
   }
 }

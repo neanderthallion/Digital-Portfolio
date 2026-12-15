@@ -181,27 +181,25 @@ function about(site) {
 // Cards past this count sit behind the "See more projects" button (JS only)
 const VISIBLE_PROJECTS = 4;
 
+// Short decorative labels (cards and pop-ups)
+const tags = (list) => (list?.length ? `<ul class="tags">${list.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}</ul>` : '');
+
 function projects(site, images) {
   const p = site.projects;
   const cards = p.items
     .map((it, i) => {
-      const media = it.image
-        ? picture(images, it.image, { sizes: '(min-width: 1024px) 390px, (min-width: 640px) 44vw, 90vw' })
-        : `<span class="card__missing mono">${esc(it.imageNeeded)}</span>`;
+      const { teaser, chips } = site.popups.find((x) => x.slug === it.slug);
       return `<li${i >= VISIBLE_PROJECTS ? ' class="cards__more"' : ''}>
-      <a class="card" href="#${it.slug}" aria-haspopup="dialog" aria-describedby="${it.slug}-desc" data-popup="${it.slug}">
+      <a class="card" href="#${it.slug}" aria-haspopup="dialog" data-popup="${it.slug}">
         <div class="card__media">
-          ${media}
+          ${picture(images, it.image, { sizes: '(min-width: 1024px) 390px, (min-width: 640px) 44vw, 90vw' })}
           <span class="card__index mono" aria-hidden="true">${esc(it.index)}</span>
-          <span class="card__panel" aria-hidden="true">
-            <span class="card__panel-title">${esc(it.name)}</span>
-            <span class="card__panel-desc">${esc(it.desc)}</span>
-          </span>
         </div>
-        <div class="card__body">
-          <div class="card__head"><h3 class="card__title">${esc(it.name)}</h3><span class="card__arrow" aria-hidden="true">→</span></div>
-          <p class="card__desc" id="${it.slug}-desc">${esc(it.desc)}</p>
-        </div>
+        <h3 class="card__title">${esc(it.name)}</h3>
+        <div class="card__reveal"><div class="card__panel">
+          <p class="card__desc">${esc(teaser)}</p>
+          ${tags(chips)}
+        </div></div>
       </a>
     </li>`;
     })
@@ -211,7 +209,7 @@ function projects(site, images) {
   <div class="container">
     ${label(p.label)}
     <div class="section-head">
-      <h2 class="display display--section" id="projects-title">${esc(p.heading)}<span class="section-head__count" aria-hidden="true">(${String(p.items.length).padStart(2, '0')})</span></h2>
+      <h2 class="display display--section" id="projects-title">${esc(p.heading)} <span class="section-head__count" aria-hidden="true">(${String(p.items.length).padStart(2, '0')})</span></h2>
       <p class="section-head__sub">${esc(p.subheading)}</p>
     </div>
     <ul class="cards" id="projects-list">${cards}</ul>
@@ -298,31 +296,35 @@ function listItems(s) {
 const rich = (s) =>
   esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, text, href) => `<a href="${href}" target="_blank" rel="noopener">${text}${NEW_TAB}</a>`);
 
-// Study card item: "text", { term, text } or { term, items }
+// Study item: "text", { term, text } or { term, items }
 function studyItem(it) {
   if (typeof it === 'string') return `<li>${rich(it)}</li>`;
   const nested = it.items ? `<ul class="detail__list">${it.items.map(studyItem).join('')}</ul>` : '';
   return `<li><strong>${esc(it.term)}:</strong>${it.text ? ` ${rich(it.text)}` : ''}${nested}</li>`;
 }
 
-// Swipeable cards. Without JS they stack and the controls stay hidden;
+// Swipeable slides. Without JS they stack and the controls stay hidden;
 // carousel.js wires the copy shown in the dialog.
-function carousel({ heading, cards }) {
-  const slides = cards
-    .map((c, i) => `<div class="carousel__slide" role="group" aria-label="${i + 1} of ${cards.length}" data-name="${esc(c.title.split(' – ')[0])}">
-      <h4 class="carousel__title">${esc(c.title)}</h4>
-      ${c.groups.map((g) => `<div class="detail"><h5 class="detail__label mono">${esc(g.title)}</h5><div class="detail__content"><ul class="detail__list">${g.items.map(studyItem).join('')}</ul></div></div>`).join('')}
-    </div>`)
-    .join('');
-  return `<h3 class="popup__heading">${esc(heading)}</h3>
-  <div class="carousel">
+// slides: [{ name, html, cls }]; thumbs: optional row of <button>s, one per slide
+function carousel({ label, noun, slides, thumbs = '' }) {
+  return `<div class="carousel">
     <div class="carousel__bar">
       <p class="carousel__status mono" aria-live="polite"></p>
-      <button class="popup__btn carousel__prev" type="button" aria-label="Previous card"><span aria-hidden="true">←</span></button>
-      <button class="popup__btn carousel__next" type="button" aria-label="Next card"><span aria-hidden="true">→</span></button>
+      <button class="popup__btn carousel__prev" type="button" aria-label="Previous ${noun}"><span aria-hidden="true">←</span></button>
+      <button class="popup__btn carousel__next" type="button" aria-label="Next ${noun}"><span aria-hidden="true">→</span></button>
     </div>
-    <div class="carousel__track" role="group" aria-label="${esc(heading)}" tabindex="0">${slides}</div>
+    ${thumbs}
+    <div class="carousel__track" role="group" aria-label="${esc(label)}" tabindex="0">${slides
+      .map((s, i) => `<div class="carousel__slide${s.cls ? ` ${s.cls}` : ''}" role="group" aria-label="${i + 1} of ${slides.length}" data-name="${esc(s.name)}">${s.html}</div>`)
+      .join('')}</div>
   </div>`;
+}
+
+function studyTabs({ heading, cards }) {
+  return collapsible(heading, cards.map((c) => ({
+    title: c.title,
+    html: `<div class="tab__body">${c.groups.map((g) => `<div class="detail"><h4 class="detail__label mono">${esc(g.title)}</h4><div class="detail__content"><ul class="detail__list">${g.items.map(studyItem).join('')}</ul></div></div>`).join('')}</div>`,
+  })));
 }
 
 function detailRow(row, images, h = 'h3') {
@@ -346,11 +348,87 @@ function detailRow(row, images, h = 'h3') {
   return `<div class="detail"><${h} class="detail__label mono">${esc(row.label)}</${h}><div class="detail__content">${content}</div></div>`;
 }
 
+/* Project pop-ups: cover, name, teaser, chips, roles, why, activities, links */
+
+const POPUP_SIZES = '(min-width: 1100px) 1000px, 100vw';
+
+// A string is a paragraph, an array is a list; empty fields print nothing
+function field(name, value, h) {
+  if (!value?.length) return '';
+  const content = Array.isArray(value)
+    ? `<ul class="detail__list">${value.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>`
+    : `<p>${esc(value)}</p>`;
+  return `<div class="detail"><${h} class="detail__label mono">${name}</${h}><div class="detail__content">${content}</div></div>`;
+}
+
+const fields = (x, h) => field('My role', x.role, h) + field('Result', x.result, h) + field('Learned', x.learned, h);
+
+function activity(images, a) {
+  const rows = fields(a, 'h4');
+  const links = (a.goto ? [{ ...a.goto, primary: true }] : a.links || []).map(button).join('');
+  return `${a.image ? `<div class="popup__image">${frame(images, a.image, { sizes: POPUP_SIZES })}</div>` : ''}
+    <h3 class="activity__name">${esc(a.name)}</h3>
+    ${a.date ? `<p class="activity__date mono">${esc(a.date)}</p>` : ''}
+    <p class="activity__desc">${esc(a.description)}</p>
+    ${rows ? `<div class="details">${rows}</div>` : ''}
+    ${links ? `<div class="link-group">${links}</div>` : ''}`;
+}
+
+function activities(images, list) {
+  const thumbs = `<div class="carousel__thumbs" role="group" aria-label="Choose an activity">${list
+    .map((a, i) => {
+      // An activity may have no (cleared) image: show its number instead
+      const face = a.image ? picture(images, a.image.id, { sizes: '112px' }) : `<span class="mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`;
+      return `<button class="carousel__thumb" type="button" aria-label="${esc(a.name)}">${face}</button>`;
+    })
+    .join('')}</div>`;
+  const slides = list.map((a) => ({ name: a.name, html: activity(images, a), cls: 'activity' }));
+  return carousel({ label: 'Activities', noun: 'activity', slides, thumbs });
+}
+
+// Collapsible tabs: native <details>, so they work by keyboard and without JS
+// tabs: [{ title, html }], where html carries its own .tab__body
+function collapsible(heading, tabs) {
+  return `<h3 class="popup__heading">${esc(heading)}</h3>
+  <div class="tabs">${tabs.map((t) => `<details class="tab"><summary class="tab__label">${esc(t.title)}</summary>${t.html}</details>`).join('')}</div>`;
+}
+
+function aboutTabs({ heading, tabs }) {
+  return collapsible(heading, tabs.map((t) => {
+    const list = t.ordered ? 'ol' : 'ul';
+    return { title: t.title, html: `<${list} class="${t.ordered ? 'detail__steps' : 'detail__list'} tab__body">${t.items.map((i) => `<li>${esc(i)}</li>`).join('')}</${list}>` };
+  }));
+}
+
+function roleTable(roles) {
+  return `<table class="roles"><thead><tr><th scope="col">Position</th><th scope="col">Time</th><th scope="col">Status</th></tr></thead><tbody>${roles
+    .map((r) => `<tr><td>${esc(r.position)}</td><td>${esc(r.time)}</td><td>${esc(r.status)}</td></tr>`)
+    .join('')}</tbody></table>`;
+}
+
+function projectArticle(images, p) {
+  const links = (p.links || []).map(button).join('');
+  const rows = field('Why', p.why, 'h3') + field('Snapshot', p.snapshot, 'h3') + fields(p, 'h3');
+  return `<article class="popup-article" id="${p.slug}" aria-labelledby="${p.slug}-title" data-slug="${p.slug}">
+  <div class="popup__image">${frame(images, p.image, { sizes: POPUP_SIZES })}</div>
+  <h2 class="popup__title" id="${p.slug}-title" tabindex="-1">${esc(p.title)}</h2>
+  ${p.date ? `<p class="popup__role mono">${esc(p.date)}</p>` : ''}
+  <p class="popup__teaser">${esc(p.teaser)}</p>
+  ${tags(p.chips)}
+  ${p.roles ? roleTable(p.roles) : ''}
+  ${rows ? `<div class="details">${rows}</div>` : ''}
+  ${p.activities ? activities(images, p.activities) : ''}
+  ${p.about ? aboutTabs(p.about) : ''}
+  ${links ? `<div class="link-group">${links}</div>` : ''}
+</article>`;
+}
+
 function article(site, images, p) {
+  if (p.teaser) return projectArticle(images, p);
   const links = p.links.map((l) => button({ label: l.label, href: l.href })).filter(Boolean).join('');
   const role = p.roleDates ? `<p class="popup__role mono">${split(p.roleDates).map(esc).join('<br>')}</p>` : '';
   const intro = p.appIntro ? `<p class="popup__intro">${esc(site.sharedAppIntro)}</p>` : '';
-  const study = p.study ? carousel(p.study) : '';
+  const study = p.study ? studyTabs(p.study) : '';
   const experience = p.experience
     ? `<h3 class="popup__heading">${esc(p.experience.heading)}</h3><div class="details">${p.experience.rows.map((r) => detailRow(r, images, 'h4')).join('')}</div>`
     : '';
